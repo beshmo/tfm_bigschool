@@ -14,6 +14,11 @@ export interface MysqlConfig {
   connectionLimit: number;
   /** Connection acquisition/handshake timeout in milliseconds. */
   connectTimeoutMs: number;
+  /**
+   * Opt-in for fetching the server RSA public key over a non-TLS connection
+   * (needed for `caching_sha2_password` on plain TCP, mysql2 >= 3.26).
+   */
+  allowPublicKeyRetrieval: boolean;
 }
 
 export interface AppConfig {
@@ -73,6 +78,7 @@ function loadMysqlConfig(env: NodeJS.ProcessEnv): MysqlConfig {
     password,
     connectionLimit: parseIntOrDefault(env.OKVNS_MYSQL_POOL_LIMIT, 10),
     connectTimeoutMs: parseIntOrDefault(env.OKVNS_MYSQL_CONNECT_TIMEOUT_MS, 10_000),
+    allowPublicKeyRetrieval: env.OKVNS_MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL?.trim() === 'true',
   };
 }
 
