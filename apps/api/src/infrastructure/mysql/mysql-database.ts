@@ -22,6 +22,7 @@ export class MysqlDatabase implements OnApplicationShutdown {
       connectionLimit: config.connectionLimit,
       connectTimeout: config.connectTimeoutMs,
       waitForConnections: true,
+      allowPublicKeyRetrieval: config.allowPublicKeyRetrieval,
     });
   }
 

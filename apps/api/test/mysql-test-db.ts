@@ -45,6 +45,7 @@ function createTestPool(): Pool {
     password: mysqlTestConfig.password,
     connectionLimit: 5,
     waitForConnections: true,
+    allowPublicKeyRetrieval: true,
   });
 }
 

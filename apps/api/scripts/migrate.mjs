@@ -32,6 +32,7 @@ async function main() {
     user: requireEnv('OKVNS_MYSQL_USER'),
     password: process.env.OKVNS_MYSQL_PASSWORD ?? '',
     multipleStatements: true,
+    allowPublicKeyRetrieval: process.env.OKVNS_MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL?.trim() === 'true',
   });
 
   try {

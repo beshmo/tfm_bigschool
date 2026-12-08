@@ -41,6 +41,7 @@ services:
       OKVNS_MYSQL_DATABASE: 'okvns'
       OKVNS_MYSQL_USER: 'okvns'
       OKVNS_MYSQL_PASSWORD: 'okvns'
+      OKVNS_MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL: 'true'
     depends_on:
       mysql:
         condition: service_healthy
@@ -59,6 +60,7 @@ services:
       OKVNS_MYSQL_DATABASE: 'okvns'
       OKVNS_MYSQL_USER: 'okvns'
       OKVNS_MYSQL_PASSWORD: 'okvns'
+      OKVNS_MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL: 'true'
     ports:
       - '3000:3000'
     depends_on:
